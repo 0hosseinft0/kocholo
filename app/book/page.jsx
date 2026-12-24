@@ -14,7 +14,7 @@ import firstConversationsImg from "../../public/assets/1.jpg";
 import firstDateImg from "../../public/assets/date.jpg";
 import firstflowerImg from "../../public/assets/firstf.jpg";
 
-/* module-level so Postcard can pause/resume the scroller */
+/* module-level so Postcard/Vidcard can pause/resume the scroller */
 let lenisInstance = null;
 
 /* ======================================================
@@ -57,7 +57,6 @@ const sheets = [
   {
     type: "cover",
     front: {
-      // eyebrow: "داستانی ساخته‌شده از خاطره‌ها",
       title: "کوچولوم :)",
       subtitle: "هر لحظه جایی اینجا دارد.",
       author: "با تموم وحودم، برای تو",
@@ -118,9 +117,7 @@ const sheets = [
   {
     front: {
       number: "۰۵",
-
       title: "اولین دیتمون:)",
-
       paragraphs: [
         "اولین دیتمون اینجوری بود که من فکر میکردم ساعت های 4 میریم بیرون و اینکه با خودم گفتم 1 و خورده ای میرم حموم بعد میام آماده میشیم میام پیشت که گفتی نه ساعت 4 باید برم دنبال خالم ساعت 2 بیا حسین  :/",
         "اینحوری بودم که وات د فاک چجوری آماده شم برم سمتش یه دوش گرفتم اومدم سممت تیپ ساده زده بودی با پژو پارس اومدی گفتی بیا دنبالم رفتیم پشت شهرکتون تا ماشینتونو پارک کنی با ماشین من بریم حرف بزنیم",
@@ -131,7 +128,6 @@ const sheets = [
     },
     back: {
       number: "۰۶",
-
       paragraphs: [
         "میخاستم ببرمت کافه ولی گفتی بمونه برا بعدا الان بریم صحبت کنیم بعدش  رفتیم سمت دریاچه چیتکر پارک کردم نشستیم درمورد گذشتمون و زخمایی که داشتیم صحبت کردم هم من گفتم هم تو ",
         "وقتی داشتی از زخمات میگفتی نمیدونم دست خودت نبود یا من فرد امن تو بودم جلوم بغض کردی از چشمات اشک اومد قلبم به درد اومد دست خودم نبود ",
@@ -166,14 +162,11 @@ const sheets = [
       signature: "از تمام قلب و روحم",
     },
   },
-
   {
     front: {
       number: "۰۹",
-      // eyebrow: "یک فکر آخر",
       title: "ꕤ",
       postcard: firstflowerImg,
-      // paragraphs: [],
       date: "روز منو تو (1405/7/30)",
     },
     back: {
@@ -191,6 +184,23 @@ const sheets = [
   {
     front: {
       number: "۱۱",
+      eyebrow: "میمونه",
+      title: "اون میمونه :)",
+      paragraphs: [
+        "کوچولو میمونه چون میدونه ما کسیو جز هم نداریم,کوچولو بابا حواسش به من هست نمیزاره اینجوری بمونم :)",
+      ],
+      date: "من اونقدرا هم قوی نیستم...",
+    },
+    back: {
+      number: "۱۲",
+      eyebrow: "پرتگاه",
+      postvid: "/assets/me.mp4",
+      date: "نکن:)",
+    },
+  },
+  {
+    front: {
+      number: "۱۳",
       eyebrow: "یک فکر آخر",
       title: "پایان نیست",
       paragraphs: ["بیشتر از این حرفا این کتاب ادامه داره و داره و ..."],
@@ -427,6 +437,122 @@ function Postcard({ src, alt }) {
 }
 
 /* ======================================================
+   VIDCARD (video version of Postcard)
+   - inline: muted, loop, autoplay, playsInline
+   - lightbox: controls + sound
+====================================================== */
+
+function Vidcard({ src, alt }) {
+  const [open, setOpen] = useState(false);
+  const inlineRef = useRef(null);
+  const modalRef = useRef(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    lenisInstance?.stop();
+    // pause the small inline video while the modal is open
+    inlineRef.current?.pause();
+
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      lenisInstance?.start();
+      window.removeEventListener("keydown", onKey);
+      // resume inline preview when closing
+      inlineRef.current?.play?.().catch(() => {});
+    };
+  }, [open]);
+
+  if (!src) return null;
+
+  const vidSrc = typeof src === "string" ? src : src.src;
+
+  return (
+    <>
+      <div className="relative my-3 flex justify-center sm:my-5">
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label="بزرگ کردن ویدیو"
+          className="relative inline-block max-w-[80%] cursor-zoom-in sm:max-w-[55%]"
+        >
+          <div className="pointer-events-none absolute -top-2 left-1/2 z-20 h-2 w-6 -translate-x-1/2 -rotate-3 bg-[#d8c9a8]/80 shadow-sm xl:h-5 xl:w-14" />
+          <div className="pointer-events-none absolute -bottom-2 right-2 z-20 h-2 w-6 rotate-2 bg-[#d8c9a8]/80 shadow-sm xl:right-3 xl:h-5 xl:w-14" />
+
+          <div className="relative overflow-hidden rounded-sm bg-white p-1.5 shadow-[0_8px_22px_rgba(60,40,20,0.4)] sm:p-2">
+            <video
+              ref={inlineRef}
+              src={vidSrc}
+              muted
+              loop
+              autoPlay
+              playsInline
+              preload="metadata"
+              className="block h-auto max-h-[25vh] w-auto max-w-full object-contain xl:max-h-[40vh]"
+              onError={(e) => {
+                e.currentTarget.style.display = "none";
+              }}
+            />
+            <div className="pointer-events-none absolute inset-1.5 border border-[#c9b48f]/50 sm:inset-2" />
+            {/* small play badge */}
+            <span className="pointer-events-none absolute bottom-2 left-2 z-20 flex h-6 w-6 items-center justify-center rounded-full bg-black/55 text-[10px] text-white">
+              ▶
+            </span>
+          </div>
+        </button>
+      </div>
+
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {open && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                onClick={() => setOpen(false)}
+                className="fixed inset-0 z-[999] flex cursor-zoom-out items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+              >
+                <motion.div
+                  initial={{ scale: 0.85, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  exit={{ scale: 0.85, opacity: 0 }}
+                  transition={{ type: "spring", damping: 22, stiffness: 220 }}
+                  className="cursor-default"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <video
+                    ref={modalRef}
+                    src={vidSrc}
+                    controls
+                    autoPlay
+                    playsInline
+                    className="max-h-[90vh] max-w-[92vw] rounded-lg object-contain shadow-2xl"
+                  />
+                </motion.div>
+
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  aria-label="بستن"
+                  className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-2xl leading-none text-white transition hover:bg-white/20"
+                >
+                  ×
+                </button>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body,
+        )}
+    </>
+  );
+}
+
+/* ======================================================
    PAPER FACE
 ====================================================== */
 
@@ -525,6 +651,7 @@ function PaperFace({ data, sheetType, isFront }) {
         <div className="mb-3 h-px w-8 bg-[#ad906b] sm:mb-4 sm:w-10" />
 
         {data.postcard && <Postcard src={data.postcard} alt={data.title} />}
+        {data.postvid && <Vidcard src={data.postvid} alt={data.title} />}
 
         <div className=" font-serif text-[9px] text-justify leading-5 text-[#645344] xl:leading-10  xl:text-xs ">
           {data.paragraphs?.map((paragraph, index) => (
@@ -554,9 +681,6 @@ function PaperFace({ data, sheetType, isFront }) {
 
 /* ======================================================
    3D BOOK SHEET  (RTL: spine on the right)
-   - transformOrigin is "100% 50%" so pages hinge on the right
-   - rotation goes +180° (right → left)
-   - front/back faces swap radius + inset shadow sides
 ====================================================== */
 
 function BookSheet({ data, index, progress }) {
