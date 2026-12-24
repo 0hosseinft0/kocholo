@@ -36,7 +36,7 @@ export default function LockPage() {
     if (y === CORRECT_YEAR && m === CORRECT_MONTH && d === CORRECT_DAY) {
       setError(false);
       setLeaving(true);
-      setTimeout(() => router.push("/book"), 450);
+      setTimeout(() => router.push("/oonagebere"), 450);
     } else {
       setError(true);
       setTimeout(() => setError(false), 2000);
