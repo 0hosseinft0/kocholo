@@ -3,46 +3,53 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useRouter } from "next/navigation";
-import coverImg from "../../public/assets/love.jpg";
+import coverImg from "../../public/assets/u.jpg";
 
 const TOTAL_ALERTS = 45;
-const ALERT_TEXT = "اون اگه بره مگه میشه تنگ نشه دلش؟ :)";
+const ALERT_TEXT = "SAFE ZONE";
 
 /* ------------------------------------------------------
    LYRICS WITH TIMESTAMPS (seconds)
 ------------------------------------------------------ */
 const LYRICS = [
   { time: 0, text: "..." },
-  { time: 9, text: "می‌تابه آفتاب روی تن ما تا خوابمون ببره روی ساحل…" },
-  { time: 14.3, text: "ثانیه‌ها برن ببینی شبه باز بالا سرمونه ماه کامل" },
-  { time: 18, text: "لب دریا شن زیرت طوفان میشه اون بگه میره!" },
-  { time: 25, text: "همه ابرا مه تیره اگه اون دستامو بگیره" },
-  { time: 29.5, text: "اون اگه بره مگه میشه که تنگ نشه دلش…" },
-  { time: 34.5, text: "اون اگه بره مگه میشه که تنگ نشه دلش!" },
-  { time: 39.5, text: "اون اگه بره مگه می‌شه که تنگ نشه دلش" },
-  { time: 44.5, text: "اون اگه بره مگه میشه که تنگ نشه دلش…" },
-  { time: 51, text: "گفتم اگه بری میشه دلت تنگ" },
-  { time: 54, text: "گفتم بری نمیزنم بهت زنگ!" },
-  { time: 56, text: "برگشتی خونه اون تا دیدی ولت کرد" },
-  { time: 58.3, text: "آرتا چرت زیاد میگ" },
-  { time: 61, text: "ازم بد میگی به همه خودت" },
-  { time: 64, text: "میدونی هرچی میگی کپ منه!" },
-  { time: 66, text: "واسم تنهایی از هر چیزی بهتره" },
-  { time: 68, text: "اینجام چرت گف:)" },
-  { time: 70, text: "وقتی دیگه رفتم زود قلبم پودر مغزم سوت" },
-  { time: 75, text: "دستم دود هر شب بود عقلم کوش :)" },
-  { time: 81, text: "سریع جام پر شد منو ترجیح دادی به یکی دیگه" },
-  { time: 84, text: "7 خط شدی میزنی دراگ فن زدی بهم فک نکن شدی جکی جان!" },
-  { time: 89, text: "... همشم بگیر کپیتال به اندازه کافی بگا" },
-  { time: 91, text: "اینجا هم همینطور" },
-  { time: 93, text: "..." },
-  { time: 110, text: "اون اگه بره مگه میشه که تنگ نشه دلش" },
-  { time: 115, text: "اون اگه بره مگه میشه که تنگ نشه دلش!" },
-  { time: 120, text: "اون اگه بره مگه میشه که تنگ نشه دلش!" },
-  { time: 125, text: "اون اگه بره مگه میشه که تنگ نشه دلش <3:)" },
+  { time: 20.3, text: "خونه ی من اونجاست که بوی تو باشه" },
+  { time: 26, text: "پنجره هاش هربار به روی تو باشه" },
+  { time: 31.8, text: "میبافم رویایی که موی تو باشه" },
+  { time: 37.2, text: "میدونم که بهش میرسم" },
+  { time: 42, text: "دل به جاده میزنم گر سوی تو باشه" },
+  { time: 47.8, text: "بره اون شهر شلوغ که هیاهوی تو باشه" },
+  { time: 53.8, text: "من فقط تنم تا آرزوی تو باشه" },
+  { time: 58.8, text: "میدونم که بهش میرسم" },
+
+  { time: 64, text: "با اینکه خیلی وقته دورم از خونه" },
+  { time: 66.5, text: "ولی هنوزم حسم بهت همونه" },
+  { time: 69.5, text: "بهونه توهم پشت بهونه" },
+  { time: 72.5, text: "میگه که ایندفه نشه دیگه تمومه" },
+  { time: 74.8, text: "دست خودمه اخه مگه دیوونه" },
+  { time: 77, text: "شاید یهو شد اصن کی چی میدونه :)" },
+  { time: 80, text: "یه روز از این روزا پیشتم" },
+  { time: 86.7, text: "دلم لک زده یبار دیگه ببینمت" },
+  { time: 89.5, text: "هرچقدر تو بگی کمه" },
+  { time: 92.8, text: "با هر رنگی کشیدمت" },
+  { time: 94, text: "سرتوه کوری دیگه سفید اگه نمیزنه" },
+  { time: 98, text: "اینا میخوان ازم بگیرمت من که نمیدمت" },
+  { time: 104, text: "تهرون" },
+  { time: 106.8, text: "تهرون میبینمت ♡" },
+
+  { time: 110, text: "خونه ی من اونجاست که بوی تو باشه" },
+  { time: 115, text: "پنجره هاش هربار به روی تو باشه" },
+  { time: 120, text: "میبافم رویایی که موی تو باشه" },
+  { time: 126, text: "میدونم که بهش میرسم" },
+  { time: 131, text: "دل به جاده میزنم گر سوی تو باشه" },
+  { time: 136, text: "بره اون شهر شلوغ که هیاهوی تو باشه" },
+  { time: 142, text: "من فقط تنم تا آرزوی تو باشه" },
+  { time: 147, text: "میدونم که بهتتتت میرسممممم <3:)))" },
+
+  { time: 154, text: "..." },
 ];
 
-export default function OonageberePage() {
+export default function MusicPage() {
   const router = useRouter();
   const [dismissed, setDismissed] = useState(() => new Set());
   const [stage, setStage] = useState("alerts");
@@ -209,7 +216,7 @@ export default function OonageberePage() {
                   >
                     <div className="mb-1 flex items-center justify-between gap-3">
                       <span className="text-[9px] tracking-widest text-[#68c0ca]/80">
-                        فکر {i + 1}
+                        تو {i + 1}
                       </span>
                       <span className="h-2 w-2 rounded-full bg-[#68c0ca]/70" />
                     </div>
@@ -269,10 +276,10 @@ export default function OonageberePage() {
               {/* LEFT: song text + single lyric line */}
               <div className="flex min-w-0 flex-1 flex-col items-center text-center sm:items-start sm:text-right">
                 <p className="mb-3 text-[10px] uppercase tracking-[0.4em] text-[#68c0ca]/70">
-                  هومان-آرتا
+                  کوروش-آرتا
                 </p>
                 <h1 className="font-serif text-2xl leading-tight text-[#e6f6f8] sm:text-4xl xl:text-5xl">
-                  اون اگه بره
+                  خونه من
                 </h1>
                 <div className="my-5 h-px w-14 bg-[#68c0ca]" />
 
@@ -378,7 +385,7 @@ export default function OonageberePage() {
 
       <audio
         ref={audioRef}
-        src="/assets/oonagebere.mp3"
+        src="/assets/khooneyeman.mp3"
         preload="auto"
         onEnded={handleEnded}
         style={{ display: "none" }}
