@@ -3,50 +3,61 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useRouter } from "next/navigation";
-import coverImg from "../../public/assets/u.jpg";
+import coverImg from "../../public/assets/u1.jpg";
 
 const TOTAL_ALERTS = 45;
-const ALERT_TEXT = "SAFE ZONE";
+const ALERT_TEXT = "آرامشِ من، خلاصه می‌شه توی تو";
 
 /* ------------------------------------------------------
    LYRICS WITH TIMESTAMPS (seconds)
 ------------------------------------------------------ */
 const LYRICS = [
   { time: 0, text: "..." },
-  { time: 20.3, text: "خونه ی من اونجاست که بوی تو باشه" },
-  { time: 26, text: "پنجره هاش هربار به روی تو باشه" },
-  { time: 31.8, text: "میبافم رویایی که موی تو باشه" },
-  { time: 37.2, text: "میدونم که بهش میرسم" },
-  { time: 42, text: "دل به جاده میزنم گر سوی تو باشه" },
-  { time: 47.8, text: "بره اون شهر شلوغ که هیاهوی تو باشه" },
-  { time: 53.8, text: "من فقط تنم تا آرزوی تو باشه" },
-  { time: 58.8, text: "میدونم که بهش میرسم" },
+  { time: 5, text: "Don't cry, snowman, not in front of me" },
+  { time: 10, text: "Who'll catch your tears if you can't catch me, darling?" },
+  { time: 15, text: "If you can't catch me, darling" },
+  { time: 19, text: "Don't cry, snowman, don't leave me this way" },
+  { time: 23.6, text: "A puddle of water can't hold me close, baby" },
+  { time: 29, text: "Can't hold me close, baby" },
 
-  { time: 64, text: "با اینکه خیلی وقته دورم از خونه" },
-  { time: 66.5, text: "ولی هنوزم حسم بهت همونه" },
-  { time: 69.5, text: "بهونه توهم پشت بهونه" },
-  { time: 72.5, text: "میگه که ایندفه نشه دیگه تمومه" },
-  { time: 74.8, text: "دست خودمه اخه مگه دیوونه" },
-  { time: 77, text: "شاید یهو شد اصن کی چی میدونه :)" },
-  { time: 80, text: "یه روز از این روزا پیشتم" },
-  { time: 86.7, text: "دلم لک زده یبار دیگه ببینمت" },
-  { time: 89.5, text: "هرچقدر تو بگی کمه" },
-  { time: 92.8, text: "با هر رنگی کشیدمت" },
-  { time: 94, text: "سرتوه کوری دیگه سفید اگه نمیزنه" },
-  { time: 98, text: "اینا میخوان ازم بگیرمت من که نمیدمت" },
-  { time: 104, text: "تهرون" },
-  { time: 106.8, text: "تهرون میبینمت ♡" },
+  {
+    time: 33,
+    text: "I want you to know that I'm never leaving (هیچوقت خوشگلم)",
+  },
+  { time: 36.8, text: "Cause I'm Mrs. Snow, 'til death we'll be freezing" },
+  { time: 41, text: "Yeah, you are my home, my home for all seasons" },
+  { time: 44.7, text: "So come on, let's go" },
+  { time: 48, text: "Let's go below zero and hide from the sun" },
+  { time: 51, text: "I'll love you forever where we'll have some fun" },
+  { time: 54.8, text: "Yes, let's hit the North Pole and live happily" },
+  { time: 58, text: "Please don't cry no tears now, it's Christmas, baby" },
+  { time: 61.5, text: "My snowman and me" },
+  { time: 68, text: "My snowman and me" },
+  { time: 74, text: "Baby ♡" },
 
-  { time: 110, text: "خونه ی من اونجاست که بوی تو باشه" },
-  { time: 115, text: "پنجره هاش هربار به روی تو باشه" },
-  { time: 120, text: "میبافم رویایی که موی تو باشه" },
-  { time: 126, text: "میدونم که بهش میرسم" },
-  { time: 131, text: "دل به جاده میزنم گر سوی تو باشه" },
-  { time: 136, text: "بره اون شهر شلوغ که هیاهوی تو باشه" },
-  { time: 142, text: "من فقط تنم تا آرزوی تو باشه" },
-  { time: 147, text: "میدونم که بهتتتت میرسممممم <3:)))" },
+  { time: 81, text: "Don't cry, snowman, don't you fear the sun" },
+  { time: 85, text: "Who'll carry me without legs to run, honey?" },
+  { time: 90, text: "Without legs to run, honey" },
+  { time: 95, text: "Don't cry, snowman, don't you shed a tear" },
+  { time: 99.5, text: "Who'll hear my secrets if you don't have ears, baby?" },
+  { time: 104, text: "If you don't have ears, baby" },
 
-  { time: 154, text: "..." },
+  {
+    time: 109,
+    text: "I want you to know that I'm never leaving",
+  },
+  { time: 113, text: "Cause I'm Mrs. Snow, 'til death we'll be freezing" },
+  { time: 116.4, text: "Yeah, you are my home, my home for all seasons" },
+  { time: 119.8, text: "So come on, let's go" },
+  { time: 123, text: "Let's go below zero and hide from the sun" },
+  { time: 126, text: "I'll love you forever where we'll have some fun" },
+  { time: 129.5, text: "Yes, let's hit the North Pole and live happily" },
+  { time: 133, text: "Please don't cry no tears now, it's Christmas, baby" },
+  { time: 136.5, text: "My snowman and me" },
+  { time: 143.8, text: "My snowman and me" },
+  { time: 150, text: "Baby ♡" },
+
+  { time: 155, text: "ALL FOR U" },
 ];
 
 export default function MusicPage() {
@@ -168,7 +179,7 @@ export default function MusicPage() {
 
   return (
     <main
-      dir="rtl"
+      dir="ltr"
       className="relative min-h-screen w-full overflow-hidden bg-[#0b2a2e] font-sans text-[#e6f6f8]"
     >
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,#0f7e88_0%,#0a4a52_55%,#06252a_100%)]" />
@@ -276,10 +287,10 @@ export default function MusicPage() {
               {/* LEFT: song text + single lyric line */}
               <div className="flex min-w-0 flex-1 flex-col items-center text-center sm:items-start sm:text-right">
                 <p className="mb-3 text-[10px] uppercase tracking-[0.4em] text-[#68c0ca]/70">
-                  کوروش-آرتا
+                  SIA
                 </p>
                 <h1 className="font-serif text-2xl leading-tight text-[#e6f6f8] sm:text-4xl xl:text-5xl">
-                  خونه من
+                  Snowman
                 </h1>
                 <div className="my-5 h-px w-14 bg-[#68c0ca]" />
 
@@ -385,7 +396,7 @@ export default function MusicPage() {
 
       <audio
         ref={audioRef}
-        src="/assets/khooneyeman.mp3"
+        src="/assets/snowman.mp3"
         preload="auto"
         onEnded={handleEnded}
         style={{ display: "none" }}
